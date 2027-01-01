@@ -18,4 +18,12 @@ typedef struct {
 // Basariliysa 1, basarisizsa 0 dondurur.
 int addOption(Decision *decision, const char *name);
 
+/*
+// Belirtilen indeksteki alternatifi siler.
+// Basariliysa 1, basarisizsa 0 dondurur.*/
+int removeOption(Decision *decision, int index);
+
+// Bir alternatifin adini degistirir.
+// Basariliysa 1, basarisizsa 0 dondurur.
+int editOption(Decision *decision, int index, const char *newName);
 #endif
