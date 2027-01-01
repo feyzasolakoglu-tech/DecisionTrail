@@ -1,0 +1,26 @@
+# Compiled programs and build output
+/build/
+/dist/
+/out/
+*.exe
+*.obj
+*.o
+*.dll
+*.pdb
+
+# JS/Electron artifacts (only if this UI stack is selected)
+/node_modules/
+/ui/node_modules/
+
+# Local personal or test data
+/data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# OS / editor temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
