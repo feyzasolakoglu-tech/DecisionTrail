@@ -4,17 +4,40 @@
 
 int main(void)
 {
-    // 1. Bir karar ve uc alternatif olusturuyoruz.
-    Decision decision = {
-        "Hafta sonu ne yapsam?",
-        "Hafta sonu icin bir plan secmek istiyorum.",
-        {
-            {"Evde kalmak"},
-            {"Sinemaya gitmek"},
-            {"Arkadaslarla bulusmak"}
-        },
-        3
-    };
+    
+    // Yeni bir karar olusturuyoruz.
+    Decision decision;
+
+    if (initDecision(&decision,
+                     "Hafta sonu ne yapsam?",
+                     "Hafta sonu icin bir plan secmek istiyorum."))
+    {
+        printf("Karar basariyla olusturuldu!\n");
+    }
+    else
+    {
+        printf("Karar olusturulamadi!\n");
+        return 1;
+    }
+
+    // Bos baslikla karar olusturmayi deniyoruz.
+Decision invalidDecision;
+
+if (initDecision(&invalidDecision, "", "Deneme aciklamasi"))
+{
+    printf("HATA: Bos baslik kabul edildi!\n");
+}
+else
+{
+    printf("Bos baslik reddedildi! Test basarili.\n");
+}
+
+    // Karara ilk uc alternatifi ekliyoruz.
+    addOption(&decision, "Evde kalmak");
+    addOption(&decision, "Sinemaya gitmek");
+    addOption(&decision, "Arkadaslarla bulusmak");
+
+
 
     // 2. Kararin temel bilgilerini yazdiriyoruz.
     printf("Karar: %s\n", decision.title);

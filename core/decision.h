@@ -26,4 +26,9 @@ int removeOption(Decision *decision, int index);
 // Bir alternatifin adini degistirir.
 // Basariliysa 1, basarisizsa 0 dondurur.
 int editOption(Decision *decision, int index, const char *newName);
+
+// Yeni bir kararin temel bilgilerini olusturur.
+// Basariliysa 1, basarisizsa 0 dondurur.
+int initDecision(Decision *decision, const char *title,
+                 const char *description);
 #endif

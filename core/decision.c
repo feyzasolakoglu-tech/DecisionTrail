@@ -76,3 +76,38 @@ int editOption(Decision *decision, int index, const char *newName)
 }
 
 
+ // Yeni bir karar olusturur.
+int initDecision(Decision *decision, const char *title,
+                 const char *description)
+{
+    if (decision == NULL || title == NULL || description == NULL)
+    {
+        return 0;
+    }
+
+    if (title[0] == '\0')
+    {
+        return 0;
+    }
+
+    if (strlen(title) >= sizeof(decision->title))
+    {
+        return 0;
+    }
+
+    if (strlen(description) >= sizeof(decision->description))
+    {
+        return 0;
+    }
+
+    // Baslik ve aciklamayi kaydet.
+    strcpy(decision->title, title);
+    strcpy(decision->description, description);
+
+    // Yeni kararin henuz alternatifi yok.
+    decision->optionCount = 0;
+
+    return 1;
+}
+
+
