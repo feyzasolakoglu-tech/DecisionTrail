@@ -132,5 +132,53 @@ int main(void)
                collection.decisions[i].title);
     }
 
+
+    // Koleksiyondaki ilk karari siliyoruz
+    printf("\n--- KARAR SILME TESTI ---\n");
+
+    if (removeDecision(&collection, 0))
+    {
+        printf("Ilk karar silindi!\n");
+    }
+    else
+    {
+        printf("Karar silinemedi!\n");
+    }
+
+    printf("Kalan karar sayisi: %d\n", collection.count);
+
+    for (int i = 0; i < collection.count; i++)
+    {
+        printf("%d. %s\n", i + 1,
+               collection.decisions[i].title);
+    }
+
+
+    // Koleksiyondaki ilk karari bul.
+    printf("\n--- KARAR BULMA TESTI ---\n");
+
+    Decision *found = getDecision(&collection, 0);
+
+    if (found != NULL)
+    {
+        printf("Bulunan karar: %s\n", found->title);
+    }
+    else
+    {
+        printf("Karar bulunamadi!\n");
+    }
+
+// Gecersiz indeks testi.
+Decision *invalid = getDecision(&collection, 5);
+
+if (invalid == NULL)
+{
+    printf("Gecersiz indeks reddedildi!\n");
+}
+else
+{
+    printf("HATA: Gecersiz karar bulundu!\n");
+}
+
     return 0;
 }
