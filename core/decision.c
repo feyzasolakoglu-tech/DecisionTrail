@@ -115,10 +115,14 @@ int initDecision(Decision *decision, const char *title,
     strcpy(decision->title, title);
     strcpy(decision->description, description);
 
-    // Yeni kararin henuz alternatifi yok.
+ 
+    // Yeni kararin baslangic degerleri.
     decision->optionCount = 0;
     decision->selectedOptionIndex = -1;
+    decision->priorityCount = 0;
+
     return 1;
+
 }
 
 int editDecision(Decision *decision, const char *newTitle, const char *newDescription) {
@@ -153,5 +157,43 @@ if(decision->optionCount<0 || decision->optionCount > MAX_OPTIONS || index<0 || 
 
 decision->selectedOptionIndex=index;
 return 1;
+}
+
+int addPriority(Decision *decision, const char *name, int importance)
+{
+    // Gecersiz karar, isim veya bos isim kontrolu.
+    if (decision == NULL || name == NULL || name[0] == '\0')
+    {
+        return 0;
+    }
+
+    // Onem derecesi 1 ile 3 arasinda olmali.
+    if (importance < 1 || importance > 3)
+    {
+        return 0;
+    }
+
+    // Oncelik dizisinde yer var mi?
+    if (decision->priorityCount < 0 ||
+        decision->priorityCount >= MAX_PRIORITIES)
+    {
+        return 0;
+    }
+
+    // Onceligin adi diziye sigiyor mu?
+    if (strlen(name) >= sizeof(decision->priorities[0].name))
+    {
+        return 0;
+    }
+
+    // Yeni onceligin bilgilerini kaydet.
+    strcpy(decision->priorities[decision->priorityCount].name, name);
+
+    decision->priorities[decision->priorityCount].importance = importance;
+
+    // Oncelik sayisini artir.
+    decision->priorityCount++;
+
+    return 1;
 }
 

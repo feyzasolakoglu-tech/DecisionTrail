@@ -66,6 +66,45 @@ int main(void)
     assert(decision.selectedOptionIndex == -1);
               
     printf("Tum karar yonetimi testleri basarili!\n");
+    
 
+    // TEST 9: Karara oncelik ekleme.
+    assert(addPriority(&decision, "Fiyat", 3) == 1);
+    assert(addPriority(&decision, "Kamera kalitesi", 2) == 1);
+    assert(addPriority(&decision, "Pil omru", 1) == 1);
+
+    // Uc oncelik kaydedilmis olmali.
+    assert(decision.priorityCount == 3);
+
+    // Onceliklerin bilgilerini kontrol et.
+    assert(strcmp(decision.priorities[0].name, "Fiyat") == 0);
+    assert(decision.priorities[0].importance == 3);
+
+    assert(strcmp(decision.priorities[1].name, "Kamera kalitesi") == 0);
+    assert(decision.priorities[1].importance == 2);
+
+    assert(strcmp(decision.priorities[2].name, "Pil omru") == 0);
+    assert(decision.priorities[2].importance == 1);
+
+
+    // TEST 10: Gecersiz onem dereceleri.
+    assert(addPriority(&decision, "Gecersiz", 0) == 0);
+    assert(addPriority(&decision, "Gecersiz", 4) == 0);
+
+    // Gecersiz girisler oncelik sayisini degistirmemeli.
+    assert(decision.priorityCount == 3);
+
+    // TEST 11: Oncelik kapasitesi.
+    assert(addPriority(&decision, "Ekran kalitesi", 2) == 1);
+    assert(addPriority(&decision, "Depolama", 3) == 1);
+
+    // Artik bes onceligimiz var.
+    assert(decision.priorityCount == 5);
+
+    // Altinci oncelik reddedilmeli.
+    assert(addPriority(&decision, "Tasarim", 1) == 0);
+    assert(decision.priorityCount == 5);
+
+    
     return 0;
 }

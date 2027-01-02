@@ -2,6 +2,7 @@
 #define DECISION_H
 
 #include "option.h"
+#include "priority.h"
 
 #define MAX_OPTIONS 5
 
@@ -14,6 +15,11 @@ typedef struct {
     int optionCount;
 
     int selectedOptionIndex;
+
+
+    Priority priorities[MAX_PRIORITIES];
+    int priorityCount;
+
 } Decision;
 
 // Karara yeni bir alternatif ekler.
@@ -37,4 +43,7 @@ int editDecision(Decision *decision,
 
  // Kullanicinin sectigi alternatifi kaydeder.
 int selectOption(Decision *decision, int index);
+
+// Karara yeni bir oncelik ekler.
+int addPriority(Decision *decision, const char *name, int importance);
 #endif
