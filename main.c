@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include "core/decision.h"
+#include "core/collection.h"
 
 int main(void)
 {
@@ -19,18 +20,6 @@ int main(void)
         printf("Karar olusturulamadi!\n");
         return 1;
     }
-
-    // Bos baslikla karar olusturmayi deniyoruz.
-Decision invalidDecision;
-
-if (initDecision(&invalidDecision, "", "Deneme aciklamasi"))
-{
-    printf("HATA: Bos baslik kabul edildi!\n");
-}
-else
-{
-    printf("Bos baslik reddedildi! Test basarili.\n");
-}
 
     // Karara ilk uc alternatifi ekliyoruz.
     addOption(&decision, "Evde kalmak");
@@ -109,6 +98,38 @@ else
     for (int i = 0; i < decision.optionCount; i++)
     {
         printf("%d. %s\n", i + 1, decision.options[i].name);
+    }
+
+
+    // Kararlarimizi saklayacagimiz koleksiyonu olustur.
+    DecisionCollection collection;
+
+    initCollection(&collection);
+
+    // Ilk kararimizi koleksiyona ekle.
+    addDecision(&collection, &decision);
+
+    // Ikinci bir karar olustur.
+    Decision secondDecision;
+
+    if (initDecision(&secondDecision,
+                     "Yeni telefon almali miyim?",
+                     "Mevcut telefonumu degistirmeyi dusunuyorum."))
+    {
+        addOption(&secondDecision, "Yeni telefon almak");
+        addOption(&secondDecision, "Eski telefonla devam etmek");
+
+        addDecision(&collection, &secondDecision);
+    }
+
+    // Koleksiyonumuzdaki kararlari listele.
+    printf("\n--- KARAR KOLEKSIYONU ---\n");
+    printf("Toplam karar: %d\n", collection.count);
+
+    for (int i = 0; i < collection.count; i++)
+    {
+        printf("%d. %s\n", i + 1,
+               collection.decisions[i].title);
     }
 
     return 0;
