@@ -180,5 +180,56 @@ else
     printf("HATA: Gecersiz karar bulundu!\n");
 }
 
+
+    // Koleksiyondaki telefon kararini duzenliyoruz.
+    printf("\n--- KARAR DUZENLEME TESTI ---\n");
+
+    Decision *toEdit = getDecision(&collection, 0);
+
+    if (toEdit != NULL)
+    {
+        printf("Eski baslik: %s\n", toEdit->title);
+
+        if (editDecision(
+                toEdit,
+                "Telefonumu simdi mi degistirmeliyim?",
+                "Butcemi ve telefonumun durumunu degerlendirmek istiyorum."))
+        {
+            printf("Karar basariyla guncellendi!\n");
+            printf("Yeni baslik: %s\n", toEdit->title);
+            printf("Yeni aciklama: %s\n", toEdit->description);
+
+            printf("Alternatif sayisi: %d\n", toEdit->optionCount);
+
+            for (int i = 0; i < toEdit->optionCount; i++)
+            {
+                printf("%d. %s\n", i + 1, toEdit->options[i].name);
+            }
+        }
+    }
+
+    
+    // Kullanicinin alternatif secimini test ediyoruz.
+    printf("\n--- ALTERNATIF SECME TESTI ---\n");
+
+    if (toEdit != NULL)
+    {
+        if (selectOption(toEdit, 1))
+        {
+            printf("Secim basariyla kaydedildi!\n");
+
+            printf("Secilen indeks: %d\n",
+                   toEdit->selectedOptionIndex);
+
+            printf("Secilen alternatif: %s\n",
+                   toEdit->options[toEdit->selectedOptionIndex].name);
+        }
+        else
+        {
+            printf("Secim yapilamadi!\n");
+        }
+    }
+
+    
     return 0;
 }

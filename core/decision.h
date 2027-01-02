@@ -12,6 +12,8 @@ typedef struct {
 
     Option options[MAX_OPTIONS];
     int optionCount;
+
+    int selectedOptionIndex;
 } Decision;
 
 // Karara yeni bir alternatif ekler.
@@ -28,4 +30,11 @@ int editOption(Decision *decision, int index, const char *newName);
 // Yeni bir kararin temel bilgilerini olusturur.
 int initDecision(Decision *decision, const char *title,
                  const char *description);
+// Kararın başlığını ve açıklamasını gunceller.
+int editDecision(Decision *decision,
+                 const char *newTitle,
+                 const char *newDescription);
+
+ // Kullanicinin sectigi alternatifi kaydeder.
+int selectOption(Decision *decision, int index);
 #endif

@@ -48,6 +48,17 @@ int removeOption(Decision *decision, int index)
     // Alternatif sayisini bir azalt.
     decision->optionCount--;
 
+    // Silinen alternatif seciliyse secimi sifirla.
+    if (decision->selectedOptionIndex == index)
+    {
+        decision->selectedOptionIndex = -1;
+    }
+    // Secili alternatif sola kaydiysa indeksini guncelle.
+    else if (decision->selectedOptionIndex > index)
+    {
+        decision->selectedOptionIndex--;
+    }
+
     return 1;
 }
 
@@ -106,8 +117,41 @@ int initDecision(Decision *decision, const char *title,
 
     // Yeni kararin henuz alternatifi yok.
     decision->optionCount = 0;
+    decision->selectedOptionIndex = -1;
+    return 1;
+}
+
+int editDecision(Decision *decision, const char *newTitle, const char *newDescription) {
+
+    if(decision==NULL || newTitle==NULL || newDescription==NULL) {
+        return 0;
+    }
+
+    if(newTitle[0]=='\0') {
+        return 0;
+    }
+
+    if(strlen(newTitle)>=sizeof(decision->title) || strlen(newDescription)>=sizeof(decision->description)) {
+       return 0; 
+    }
+
+    strcpy(decision->title, newTitle);
+    strcpy(decision->description, newDescription);
 
     return 1;
 }
 
+int selectOption(Decision *decision, int index) {
+
+if(decision==NULL) {
+    return 0;
+}
+
+if(decision->optionCount<0 || decision->optionCount > MAX_OPTIONS || index<0 || index>=decision->optionCount) {
+    return 0;
+}
+
+decision->selectedOptionIndex=index;
+return 1;
+}
 
