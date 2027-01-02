@@ -24,3 +24,6 @@
 Thumbs.db
 *.tmp
 *.swp
+
+# Internal project documentation
+/docs/

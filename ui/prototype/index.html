@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>DecisionTrail</title>
+<meta name="claude:search" content="Clickable Turkish UI prototype of DecisionTrail, a personal decision journal. The home screen shows a winding trail of sample decisions, and a four-step flow compares options in plain language. Soft editorial style. Nothing is saved.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/home.css">
+<link rel="stylesheet" href="styles/flow.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <p class="brand">
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+        <path d="M10 23V15C10 10 4 10 4 4" stroke="#9B8AB8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10 15C10 11 16 11 16 7" stroke="#B9C5B3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/>
+        <circle cx="4" cy="4" r="3" fill="#9B8AB8"/>
+      </svg>
+      DecisionTrail
+    </p>
+    <nav class="main" aria-label="Ana menü">
+      <a href="#home" data-route="home">Ana sayfa</a>
+      <a href="#new" data-route="new">Yeni karar</a>
+      <a href="#history" data-route="history">Geçmiş</a>
+      <a href="#insights" data-route="insights">İçgörüler</a>
+    </nav>
+    <div class="proto">
+      <p>Prototip. Örnek veriler, kayıt yapılmaz.</p>
+      <label><input type="checkbox" id="empty-toggle"> Boş durumu göster</label>
+    </div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="scripts/dom.js"></script>
+<script src="scripts/sample-data.js"></script>
+<script src="scripts/model.js"></script>
+<script src="scripts/core-mock.js"></script>
+<script src="scripts/fork.js"></script>
+<script src="scripts/home.js"></script>
+<script src="scripts/new-decision.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
